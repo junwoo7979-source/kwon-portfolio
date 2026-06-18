@@ -325,3 +325,14 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
+/* Blog Link Handler - 뒤로가기로 돌아올 수 있도록 */
+const blogLink = document.getElementById('blog-link');
+if (blogLink) {
+    blogLink.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // 새 창이 아닌 같은 탭에서 열기 (뒤로가기 가능)
+        window.location.href = 'https://blog.naver.com/bill7979';
+    });
+}

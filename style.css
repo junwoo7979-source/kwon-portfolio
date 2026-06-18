@@ -134,6 +134,22 @@ p {
     color: var(--color-primary);
 }
 
+#blog-link {
+    cursor: pointer;
+    position: relative;
+}
+
+#blog-link::after {
+    content: '↗';
+    margin-left: 0.3rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+#blog-link:hover::after {
+    opacity: 1;
+}
+
 .theme-toggle {
     background: none;
     border: none;
