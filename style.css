@@ -1,12 +1,12 @@
 /* CSS Variables */
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #111118;
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #252541;
     --color-primary: #6c63ff;
     --color-text: #e8e8f0;
-    --color-text-secondary: rgba(255, 255, 255, 0.5);
-    --color-border: rgba(255, 255, 255, 0.07);
-    --color-border-light: rgba(255, 255, 255, 0.06);
+    --color-text-secondary: rgba(255, 255, 255, 0.6);
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-light: rgba(255, 255, 255, 0.07);
     --transition: all 0.2s ease;
     --font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
@@ -31,6 +31,11 @@
 
 html {
     scroll-behavior: smooth;
+    /* PWA Safe Area (노치 대응) */
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
 }
 
 body {
@@ -74,7 +79,7 @@ p {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
 }
 
 /* Navigation */
@@ -82,7 +87,7 @@ p {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(10, 10, 15, 0.85);
+    background: rgba(26, 26, 46, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border-light);
     transition: var(--transition);
@@ -95,7 +100,7 @@ p {
 .navbar-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 1rem 20px;
+    padding: max(1rem, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 1rem max(20px, env(safe-area-inset-left));
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -458,6 +463,30 @@ p {
     font-weight: 600;
 }
 
+.project-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.project-link:hover {
+    background: #5552d3;
+    transform: translateX(4px);
+}
+
+.project-link span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 /* About Section */
 .about {
     padding: 5rem 0;
@@ -524,7 +553,7 @@ p {
 
 /* Footer */
 .footer {
-    padding: 2rem 0;
+    padding: 2rem 0 max(2rem, env(safe-area-inset-bottom)) 0;
     text-align: center;
     color: var(--color-text-secondary);
     border-top: 1px solid var(--color-border);

@@ -1,3 +1,46 @@
+/* Service Worker Registration */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+                console.log('✓ Service Worker 등록됨:', registration);
+            })
+            .catch(error => {
+                console.log('Service Worker 등록 실패:', error);
+            });
+    });
+}
+
+/* PWA Install Prompt */
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+
+    // 설치 버튼 표시 (선택적)
+    // showInstallPrompt();
+});
+
+window.addEventListener('appinstalled', () => {
+    console.log('✓ 앱이 설치되었습니다!');
+    deferredPrompt = null;
+});
+
+function installApp() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(choice => {
+            if (choice.outcome === 'accepted') {
+                console.log('✓ 사용자가 앱 설치를 승인했습니다');
+            } else {
+                console.log('사용자가 앱 설치를 거부했습니다');
+            }
+            deferredPrompt = null;
+        });
+    }
+}
+
 /* Theme Toggle */
 const themeToggle = document.querySelector('.theme-toggle');
 const html = document.documentElement;
@@ -154,14 +197,28 @@ const projectCards = document.querySelectorAll('.project-card');
 
 projectCards.forEach(card => {
     card.addEventListener('click', (e) => {
-        // Get project data
-        const icon = card.querySelector('.project-icon').textContent;
-        const title = card.querySelector('h3').textContent;
-        const description = card.querySelector('p').textContent;
-        const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent);
+        // 링크 클릭이 아닌 경우에만 모달 열기
+        if (!e.target.closest('.project-link')) {
+            // Get project data
+            const icon = card.querySelector('.project-icon').textContent;
+            const title = card.querySelector('h3').textContent;
+            const description = card.querySelector('p').textContent;
+            const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent);
 
-        // Create modal
-        showProjectModal(icon, title, description, tags);
+            // Create modal
+            showProjectModal(icon, title, description, tags);
+        }
+    });
+});
+
+/* Project Link Handler */
+document.querySelectorAll('.project-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const url = link.dataset.url;
+        if (url) {
+            window.open(url, '_blank');
+        }
     });
 });
 
