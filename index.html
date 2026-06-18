@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwon.dev — Claude Code로 만드는 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">Kwon.dev</a>
+            <div class="nav-links">
+                <a href="#journey">여정</a>
+                <a href="#projects">프로젝트</a>
+                <a href="#about">소개</a>
+                <a href="#blog">블로그</a>
+            </div>
+            <button class="theme-toggle" aria-label="테마 전환">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <p class="hero-eyebrow">비개발자의 앱 개발 도전기</p>
+            <h1 class="hero-title">
+                코드 한 줄 몰랐던 내가<br>
+                <span class="highlight">Claude Code로 앱을 만들었다</span>
+            </h1>
+            <p class="hero-subtitle">
+                아이디어만 있으면 됩니다. 개발 지식 없이도 AI와 함께 실제로 동작하는 앱을 완성해 가는 과정을 솔직하게 기록합니다.
+            </p>
+
+            <!-- Terminal Component -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-input" id="terminal-input"></span><span class="terminal-cursor">▮</span>
+                    </div>
+                    <div class="terminal-output" id="terminal-output"></div>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <button class="btn btn-primary">프로젝트 보기</button>
+                <button class="btn btn-secondary">도전 스토리 읽기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card fade-up">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">완성된 앱</div>
+                </div>
+                <div class="stat-card fade-up">
+                    <div class="stat-number">47</div>
+                    <div class="stat-label">Claude 대화 세션</div>
+                </div>
+                <div class="stat-card fade-up">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">사전 개발 지식</div>
+                </div>
+                <div class="stat-card fade-up">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">배운 것들</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="journey" id="journey">
+        <div class="container">
+            <h2 class="section-title fade-up">아무것도 모르는 상태에서 실제 앱까지</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-up">
+                    <div class="timeline-badge">1단계</div>
+                    <div class="timeline-content">
+                        <h3>시작 — 아이디어만 있고 아무것도 모를 때</h3>
+                        <p>앱 스토어에 없는 기능이 필요했어요. 개발자를 고용하려니 비용이, 직접 배우려니 시간이 문제였습니다. Claude Code를 처음 켰던 날을 기억합니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-badge">2단계</div>
+                    <div class="timeline-content">
+                        <h3>시행착오 — 에러와 싸우는 법을 배우다</h3>
+                        <p>빨간 에러 메시지가 두려웠습니다. 그런데 Claude에게 그냥 붙여넣으면 된다는 걸 알게 됐습니다. 실패가 과정이지 끝이 아니었어요.</p>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-badge">3단계</div>
+                    <div class="timeline-content">
+                        <h3>성장 — 질문하는 방법이 곧 실력</h3>
+                        <p>코드보다 더 중요한 건 원하는 것을 정확히 설명하는 능력이었습니다. 기획자의 감각이 개발에서도 통했습니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-badge">4단계</div>
+                    <div class="timeline-content">
+                        <h3>완성 — 실제로 동작하는 앱, 배포까지</h3>
+                        <p>처음 앱이 화면에 켜졌을 때의 그 느낌. 아직도 잊을 수가 없습니다. 그 과정을 이 포트폴리오에 담았습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title fade-up">Claude Code로 만든 것들</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-up">
+                    <div class="project-icon">📈</div>
+                    <h3>KOSPI 주식 스크리너</h3>
+                    <p>정배열·수렴 신호를 자동으로 찾아주는 종목 검색 도구. pykrx + 한국투자증권 API 연동.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">pykrx</span>
+                        <span class="tag">Claude Code</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-icon">✍️</div>
+                    <h3>블로그 SEO 도우미</h3>
+                    <p>네이버 DIA·C-Rank 로직 기반 포스팅 구조를 자동으로 제안하는 도구.</p>
+                    <div class="project-tags">
+                        <span class="tag">Web App</span>
+                        <span class="tag">Naver SEO</span>
+                        <span class="tag">Claude Code</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-icon">🗂️</div>
+                    <h3>다음 프로젝트</h3>
+                    <p>아이디어 구상 중. 어떤 불편함을 해결할지 고민하는 과정부터 기록할 예정입니다.</p>
+                    <div class="project-tags">
+                        <span class="tag">진행 중</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-up">
+                    <h2>비개발자, 그냥 만들기로 했습니다</h2>
+                    <p>네이버 블로거로 여행·맛집 콘텐츠를 써왔습니다. 어느 날 필요한 도구가 없어서 직접 만들기 시작했고, Claude Code가 그 문을 열어줬습니다. 도전을 기록하고 같은 고민을 하는 분들과 나눕니다.</p>
+                </div>
+
+                <div class="skills fade-up">
+                    <div class="skill-item">
+                        <div class="skill-label">아이디어 → 기획</div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">Claude Code 활용</div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 80%"></div>
+                        </div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">문제 해결·디버깅</div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 70%"></div>
+                        </div>
+                        <span class="skill-percent">70%</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">콘텐츠·스토리텔링</div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 95%"></div>
+                        </div>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Kwon.dev — Claude Code로 만드는 중</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
